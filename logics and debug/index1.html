@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logical Errors and Debugging Techniques</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg-dark: linear-gradient(135deg, #020617, #0f172a, #020617);
+            --card-dark: rgba(2,6,23,0.9);
+            --text-dark: #e5e7eb;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg-dark);
+            background-size: 400% 400%;
+            color: var(--text-dark);
+            line-height: 1.8;
+            animation: bgShift 30s ease infinite;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"><circle cx="14" cy="14" r="6" fill="%233b82f6"/></svg>') 14 14, auto;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: linear-gradient(135deg, #020617, #1e293b);
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+        }
+
+        header h1 { font-size: 2.3rem; margin-bottom: 6px; }
+        header p { font-size: 0.95rem; color: #c7d2fe; }
+
+        nav { margin-top: 14px; }
+        nav a {
+            color: #e0e7ff; text-decoration: none;
+            margin: 0 10px; font-size: 0.95rem;
+            position: relative; padding-bottom: 4px;
+        }
+        nav a.active::after, nav a:hover::after {
+            content: ""; position: absolute; left: 0; bottom: 0;
+            width: 100%; height: 2px; background: var(--accent);
+        }
+
+        .container { max-width: 1100px; margin: 45px auto; padding: 0 20px; }
+
+        section {
+            background: var(--card-dark);
+            backdrop-filter: blur(10px);
+            padding: 36px;
+            margin-bottom: 42px;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        section.show { transform: translateY(0); opacity: 1; }
+
+        section h2 {
+            font-size: 1.65rem;
+            margin-bottom: 16px;
+            border-left: 5px solid var(--accent);
+            padding-left: 14px;
+        }
+
+        section h3 { margin-top: 18px; color: #c7d2fe; }
+
+        ul { margin-top: 12px; padding-left: 22px; }
+        li { margin-bottom: 8px; }
+
+        pre {
+            background: #020617;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: #93c5fd;
+            font-family: Consolas, monospace;
+            overflow-x: auto;
+        }
+
+        footer {
+            text-align: center; padding: 18px;
+            background: linear-gradient(135deg, #020617, #1e293b);
+            color: #c7d2fe; font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Logical Errors and Debugging Techniques</h1>
+    <p>Conceptual understanding of errors and debugging in programming</p>
+    <nav>
+        <a href="#intro">Introduction</a>
+        <a href="#what">What</a>
+        <a href="#types">Types</a>
+        <a href="#debugdef">Debugging</a>
+        <a href="#importance">Importance</a>
+        <a href="#techniques">Techniques</a>
+        <a href="#conclusion">Conclusion</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<section id="intro">
+    <h2>1. Introduction</h2>
+    <p>Errors are an inevitable part of programming and software development. While some errors are immediately visible, others remain hidden and affect the correctness of program output. Logical errors are particularly challenging because programs execute normally but produce incorrect results. Debugging techniques help programmers identify and correct such errors, ensuring reliable and efficient software.</p>
+</section>
+
+<section id="what">
+    <h2>2. What are Logical Errors?</h2>
+    <p>A logical error occurs when a program is syntactically correct and runs without crashing, but the output produced is incorrect. These errors arise due to faulty logic, incorrect conditions, or improper algorithm design. Logical errors are not detected by the compiler and must be identified through testing and analysis.</p>
+</section>
+
+<section id="types">
+    <h2>3. Types of Errors in Programming</h2>
+
+    <h3>Syntax Errors</h3>
+    <p>Syntax errors occur when programming language rules are violated. These errors prevent the program from compiling or running.</p>
+    <pre>// Missing semicolon
+int x = 10
+System.out.println(x);</pre>
+
+    <h3>Runtime Errors</h3>
+    <p>Runtime errors occur while the program is executing and may cause abnormal termination.</p>
+    <pre>// Division by zero
+int a = 10;
+int b = 0;
+int c = a / b;</pre>
+
+    <h3>Logical Errors</h3>
+    <p>Logical errors occur due to incorrect logic or assumptions. The program runs successfully but gives wrong output.</p>
+    <pre>// Incorrect condition
+if (marks > 35) {
+    System.out.println("Fail");
+}</pre>
+</section>
+
+<section id="debugdef">
+    <h2>4. What is Debugging?</h2>
+    <p>Debugging is the systematic process of identifying, analyzing, and fixing errors in a program. It involves understanding program behavior, tracing execution flow, and correcting faulty logic or statements.</p>
+</section>
+
+<section id="importance">
+    <h2>5. Importance of Debugging</h2>
+    <ul>
+        <li>Ensures correct and expected program output</li>
+        <li>Improves software quality and reliability</li>
+        <li>Reduces maintenance and future errors</li>
+        <li>Helps developers understand program behavior</li>
+    </ul>
+</section>
+
+<section id="techniques">
+    <h2>6. Debugging Techniques</h2>
+    <ul>
+        <li><strong>Manual Code Review:</strong> Reading code line by line</li>
+        <li><strong>Print Statements:</strong> Displaying variable values</li>
+        <li><strong>Debugger Tools:</strong> Step-by-step execution</li>
+        <li><strong>Dry Run:</strong> Manually tracing logic</li>
+        <li><strong>Unit Testing:</strong> Testing individual components</li>
+    </ul>
+</section>
+
+<section id="conclusion">
+    <h2>7. Conclusion</h2>
+    <p>Logical errors are difficult to detect because they do not generate error messages or stop program execution. Through systematic debugging techniques and careful testing, programmers can identify and correct these errors. Understanding logical errors and debugging methods is essential for developing reliable, efficient, and high-quality software systems.</p>
+</section>
+
+</div>
+
+<footer>
+    <p>&copy; 2025 Logical Errors and Debugging Techniques</p>
+</footer>
+
+<script>
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                navLinks.forEach(link => link.classList.remove('active'));
+                const activeLink = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        });
+    }, { threshold: 0.3 });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
